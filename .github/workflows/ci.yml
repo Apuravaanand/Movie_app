@@ -7,10 +7,11 @@ env:
   FRONTEND_IMAGE_CI: movies-frontend:ci
 
 on:
+  push:
+    branches: [main, develop]
   pull_request:
     branches: [main, develop]
-  push:
-    branches: [develop]
+  workflow_dispatch:
 
 jobs:
   backend-check:
