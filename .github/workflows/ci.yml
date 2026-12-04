@@ -1,5 +1,11 @@
 name: CI
 
+env:
+  NODE_VERSION: "22"
+  VITE_API_URL: http://localhost:5000/api
+  BACKEND_IMAGE_CI: movies-backend:ci
+  FRONTEND_IMAGE_CI: movies-frontend:ci
+
 on:
   pull_request:
     branches: [main, develop]
@@ -20,7 +26,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: ${{ env.NODE_VERSION }}
           cache: "npm"
           cache-dependency-path: backend/package-lock.json
 
@@ -35,7 +41,7 @@ jobs:
         with:
           context: ./backend
           push: false
-          tags: movies-backend:ci
+          tags: ${{ env.BACKEND_IMAGE_CI }}
 
   frontend-check:
     name: Frontend Lint & Build
@@ -50,7 +56,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: ${{ env.NODE_VERSION }}
           cache: "npm"
           cache-dependency-path: frontend/package-lock.json
 
@@ -63,13 +69,13 @@ jobs:
       - name: Build Vite bundle
         run: npm run build
         env:
-          VITE_API_URL: http://localhost:5000/api
+          VITE_API_URL: ${{ env.VITE_API_URL }}
 
       - name: Build frontend Docker image
         uses: docker/build-push-action@v6
         with:
           context: ./frontend
-          build-arg:
-            VITE_API_URL: http://localhost:5000/api
+          build-arg: |
+            VITE_API_URL=${{ env.VITE_API_URL }}
           push: false
-          tags: movies-frontend:ci
+          tags: ${{ env.FRONTEND_IMAGE_CI }}
