@@ -39,3 +39,10 @@ services:
         condition: service_healthy
     networks:
       - app_public
+
+networks:
+  app_internal:
+    driver: bridge
+    internal: true
+  app_public:
+    driver: bridge
