@@ -1,0 +1,21 @@
+# Dependencies & build output (built fresh in multi-stage Dockerfile)
+node_modules
+dist
+build
+coverage
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs, Git & editor/OS files
+*.log
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+Thumbs.db

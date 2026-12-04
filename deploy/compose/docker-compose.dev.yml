@@ -1,0 +1,51 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - app_internal
+
+  backend:
+    build:
+      context: ../../backend
+      target: deps
+    command: npm run dev
+    env_file:
+      - ../../backend/.env
+    environment:
+      NODE_ENV: development
+      PORT: 5000
+      MONGO_URI: mongodb://mongo:27017/movies_app
+    ports:
+      - "5000:5000"
+    volumes:
+      - ../../backend:/app
+      - /app/node_modules
+      - backend_uploads:/app/uploads
+    depends_on:
+      - mongo
+    healthcheck:
+      disable: true
+
+  frontend:
+    build:
+      context: ../../frontend
+      target: deps
+    command: npm run dev -- --host 0.0.0.0 --port 5173
+    env_file:
+      - ../../frontend/.env
+    environment:
+      VITE_API_URL: http://localhost:5000/api
+    ports:
+      - "5173:5173"
+    volumes:
+      - ../../frontend:/app
+      - /app/node_modules
+
+volumes:
+  mongo_data:
+  backend_uploads:

@@ -1,0 +1,36 @@
+# Version control & CI/CD
+.git
+.github
+.gitignore
+.gitattributes
+
+# Dependencies (installed cleanly inside image/stage)
+**/node_modules
+node_modules
+
+# Environment files & secrets
+**/.env
+**/.env.*
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+
+# Build artifacts & local data
+**/dist
+**/build
+**/coverage
+**/uploads
+uploads
+logs
+*.log
+
+# Docs, tests & editor/OS noise
+docs
+README.md
+.vscode
+.idea
+.DS_Store
+Thumbs.db
